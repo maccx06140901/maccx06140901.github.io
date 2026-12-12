@@ -1,9 +1,9 @@
 ---
-// Temporary shell for step 1; replaced by the real Home / About in step 4.
+// Temporary shell; replaced by the real Home / About in step 4.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../config/site';
-import { htmlLang, languages, type Locale } from '../../i18n/ui';
-import { getAlternatePath, useTranslations } from '../../i18n/utils';
+import type { Locale } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
 
 interface Props {
   locale: Locale;
@@ -11,20 +11,11 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const otherLocale: Locale = locale === 'zh-tw' ? 'en' : 'zh-tw';
 ---
 
 <BaseLayout locale={locale} title={t('site.title')} description={t('site.description')}>
-  <main class="mx-auto flex min-h-dvh max-w-content flex-col justify-center gap-4 px-page">
+  <section id="about" class="mx-auto flex max-w-content flex-col gap-4 px-page py-section">
     <h1 class="text-4xl font-bold tracking-tight">{site.name[locale]}</h1>
     <p class="text-muted">{t('home.underConstruction')}</p>
-    <a
-      class="text-accent underline underline-offset-4"
-      href={getAlternatePath(Astro.url, otherLocale)}
-      hreflang={otherLocale}
-      lang={htmlLang[otherLocale]}
-    >
-      {languages[otherLocale]}
-    </a>
-  </main>
+  </section>
 </BaseLayout>

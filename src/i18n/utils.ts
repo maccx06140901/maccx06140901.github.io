@@ -26,6 +26,11 @@ function stripLocale(pathname: string): string {
   return pathname;
 }
 
+/** The route without base and locale prefix, e.g. `/en/projects/foo/` -> `/projects/foo/`. */
+export function getRoutePath(url: URL): string {
+  return stripLocale(stripBase(url.pathname));
+}
+
 /** Build a localized, base-prefixed href: localizePath('/projects/', 'en') -> '/en/projects/'. */
 export function localizePath(path: string, locale: Locale): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
@@ -35,6 +40,5 @@ export function localizePath(path: string, locale: Locale): string {
 
 /** The same page in another locale, for the language switcher and hreflang links. */
 export function getAlternatePath(url: URL, target: Locale): string {
-  const pathname = stripLocale(stripBase(url.pathname));
-  return localizePath(pathname, target);
+  return localizePath(getRoutePath(url), target);
 }

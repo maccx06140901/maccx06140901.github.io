@@ -1,0 +1,18 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import type { Locale } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<footer class="border-t border-border">
+  <nav aria-label={t('footer.social')} class="mx-auto max-w-content px-page py-6">
+    <SocialLinks locale={locale} />
+  </nav>
+</footer>

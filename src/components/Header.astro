@@ -1,0 +1,64 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle';
+import { site } from '../config/site';
+import type { Locale } from '../i18n/ui';
+import { getRoutePath, localizePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const route = getRoutePath(Astro.url);
+
+const items = [
+  { label: t('nav.about'), href: `${localizePath('/', locale)}#about`, match: null },
+  { label: t('nav.projects'), href: localizePath('/projects/', locale), match: '/projects/' },
+  { label: t('nav.blog'), href: localizePath('/blog/', locale), match: '/blog/' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
+  <div
+    class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-6 gap-y-1 px-page py-3"
+  >
+    <a
+      href={localizePath('/', locale)}
+      class="rounded-md text-lg font-bold tracking-tight transition-colors hover:text-accent"
+      aria-label={`${site.name[locale]} - ${t('nav.home')}`}
+    >
+      {site.name[locale]}
+    </a>
+
+    <div class="flex items-center gap-1 sm:order-last">
+      <LanguageSwitcher locale={locale} />
+      <ThemeToggle client:idle label={t('theme.toggle')} />
+    </div>
+
+    <nav aria-label={t('nav.label')} class="w-full sm:ml-auto sm:w-auto">
+      <ul class="-mx-2 flex items-center gap-1">
+        {
+          items.map((item) => {
+            const current = item.match !== null && route.startsWith(item.match);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={current ? 'page' : undefined}
+                  class:list={[
+                    'block rounded-md px-2 py-2 text-sm font-medium transition-colors hover:text-accent',
+                    current ? 'text-accent' : 'text-muted',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

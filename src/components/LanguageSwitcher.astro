@@ -1,0 +1,23 @@
+---
+// Plain link to the same page in the other locale; no JS needed.
+import { htmlLang, type Locale } from '../i18n/ui';
+import { getAlternatePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const target: Locale = locale === 'zh-tw' ? 'en' : 'zh-tw';
+const tt = useTranslations(target);
+---
+
+<a
+  href={getAlternatePath(Astro.url, target)}
+  hreflang={htmlLang[target]}
+  lang={htmlLang[target]}
+  aria-label={tt('lang.switchTo')}
+  class="inline-flex size-10 items-center justify-center rounded-md text-sm font-semibold text-muted transition-colors hover:bg-border/60 hover:text-accent"
+>
+  {tt('lang.short')}
+</a>
