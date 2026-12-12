@@ -1,0 +1,16 @@
+---
+interface Props {
+  tone?: 'neutral' | 'accent';
+}
+
+const { tone = 'neutral' } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium',
+    tone === 'accent' ? 'border-accent text-accent' : 'border-border text-muted',
+  ]}
+>
+  <slot />
+</span>

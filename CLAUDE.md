@@ -103,7 +103,7 @@ Blog frontmatter：`title`、`description`、`date`、`tags`、`draft`（`draft:
 
 ## 10. 專案清單（初始內容）
 
-1. **NCKU Chess Game**：在我的 GitHub 上。`<TODO: repo 連結>`。撰寫專案頁之前，先讀那個 repo 的 README 和程式碼，整理出功能、技術和架構，草稿交給我確認，不要自己編造細節。
+1. **NCKU Chess Game**：repo 為 https://github.com/CoolRanger/ChessCardBattle（我是 contributor，不在我的帳號下）。成大資訊系大二選修「視窗程式設計」期末專案，三人團隊，類似卡牌對戰的西洋棋遊戲（Unity 6 + C#）。我負責全部的遊戲規則與卡牌設計、美術（卡牌圖示、棋子，目前是 AI 生成的暫時素材）、debug。專案頁已寫好（`src/content/projects/*/ncku-chess-game.md`），截圖與 demo `<TODO: 由我提供>`。
 2. **微算機期末專案：PIC18F4520 智慧西洋棋盤**（團隊專案，`status: in-progress`）
    - 會顯示 legal moves 的西洋棋盤，壓克力棋盤，以磁鐵感測棋子位置；棋子照常用手移動，保留一般下棋的體驗。
    - 我負責 **hardware** 的部分。

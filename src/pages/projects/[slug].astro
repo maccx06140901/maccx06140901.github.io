@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ProjectDetailView from '../../components/views/ProjectDetailView.astro';
+import { getProjects, getSlug, type Project } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects('zh-tw');
+  return projects.map((project) => ({ params: { slug: getSlug(project) }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props as { project: Project };
+---
+
+<ProjectDetailView locale="zh-tw" project={project} />

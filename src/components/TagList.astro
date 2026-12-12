@@ -1,0 +1,18 @@
+---
+interface Props {
+  tags: readonly string[];
+  label: string;
+}
+
+const { tags, label } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class="flex flex-wrap gap-1.5" aria-label={label}>
+      {tags.map((tag) => (
+        <li class="rounded-md bg-tag px-2 py-0.5 text-xs font-medium text-muted">{tag}</li>
+      ))}
+    </ul>
+  )
+}

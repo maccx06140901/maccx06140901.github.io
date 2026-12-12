@@ -1,0 +1,55 @@
+---
+// Horizontal card: cover on the left from `sm` up, stacked on top on phones.
+import { Image } from 'astro:assets';
+import Badge from './Badge.astro';
+import TagList from './TagList.astro';
+import type { Locale } from '../i18n/ui';
+import { localizePath, useTranslations } from '../i18n/utils';
+import { formatMonth, getSlug, type Project } from '../lib/content';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  /** Heading level inside the page outline. */
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, locale, headingLevel = 'h2' } = Astro.props;
+const t = useTranslations(locale);
+const { title, summary, date, tags, team, status, cover, coverAlt } = project.data;
+const href = localizePath(`/projects/${getSlug(project)}/`, locale);
+const Heading = headingLevel;
+---
+
+<article
+  class="group relative flex flex-col overflow-hidden rounded-card border border-border bg-surface shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:transform-none sm:flex-row"
+>
+  <div class="aspect-video shrink-0 overflow-hidden bg-tag sm:w-64 md:w-72">
+    <Image
+      src={cover}
+      alt={coverAlt}
+      widths={[320, 480, 640]}
+      sizes="(min-width: 768px) 18rem, (min-width: 640px) 16rem, 100vw"
+      class="size-full object-cover"
+    />
+  </div>
+
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatMonth(date)}</time>
+      {team && <Badge>{t('project.badge.team')}</Badge>}
+      {status === 'in-progress' && <Badge tone="accent">{t('project.badge.inProgress')}</Badge>}
+    </div>
+
+    <Heading class="text-lg leading-snug font-semibold">
+      {/* Stretched link: the whole card is clickable, the heading stays the accessible name. */}
+      <a href={href} class="after:absolute after:inset-0 group-hover:text-accent">{title}</a>
+    </Heading>
+
+    <p class="text-sm leading-relaxed text-muted">{summary}</p>
+
+    <div class="mt-auto pt-1">
+      <TagList tags={tags} label={t('project.tags')} />
+    </div>
+  </div>
+</article>

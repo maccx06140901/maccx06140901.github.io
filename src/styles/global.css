@@ -19,10 +19,16 @@
   --color-border: #e2e8f0;
   --color-accent: #2563eb;
   --color-accent-contrast: #ffffff;
+  --color-tag: #f1f5f9;
 
   --spacing-page: 1.25rem;
   --spacing-section: 4rem;
   --container-content: 64rem;
+  --container-prose: 44rem;
+
+  --radius-card: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-card-hover: 0 10px 24px -8px rgb(15 23 42 / 0.18);
 }
 
 @layer base {
@@ -34,6 +40,9 @@
     --color-border: #1f2937;
     --color-accent: #60a5fa;
     --color-accent-contrast: #0b1120;
+    --color-tag: #1f2937;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-card-hover: 0 10px 24px -8px rgb(0 0 0 / 0.6);
   }
 
   html {
@@ -55,6 +64,48 @@
 
   html {
     scroll-padding-top: 6rem; /* keep #anchors clear of the sticky header */
+  }
+
+  /* Rendered Markdown (project write-ups, blog posts). */
+  .prose-content {
+    @apply leading-relaxed;
+  }
+  .prose-content > * + * {
+    @apply mt-4;
+  }
+  .prose-content h2 {
+    @apply mt-10 text-xl font-semibold tracking-tight;
+  }
+  .prose-content h3 {
+    @apply mt-8 text-lg font-semibold;
+  }
+  .prose-content ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+  .prose-content ol {
+    @apply list-decimal space-y-2 pl-5;
+  }
+  .prose-content li::marker {
+    @apply text-muted;
+  }
+  .prose-content a {
+    @apply text-accent underline underline-offset-4;
+  }
+  .prose-content strong {
+    @apply font-semibold;
+  }
+  .prose-content code {
+    @apply rounded bg-tag px-1.5 py-0.5;
+    font-size: 0.9em;
+  }
+  .prose-content pre {
+    @apply overflow-x-auto rounded-card p-4;
+  }
+  .prose-content pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose-content img {
+    @apply rounded-card;
   }
 
   @media (prefers-reduced-motion: reduce) {
