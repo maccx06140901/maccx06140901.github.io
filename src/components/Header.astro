@@ -14,7 +14,8 @@ const t = useTranslations(locale);
 const route = getRoutePath(Astro.url);
 
 const items = [
-  { label: t('nav.about'), href: `${localizePath('/', locale)}#about`, match: null },
+  // The home page is the about page, so 關於 is highlighted there.
+  { label: t('nav.about'), href: `${localizePath('/', locale)}#about`, match: '/' },
   { label: t('nav.projects'), href: localizePath('/projects/', locale), match: '/projects/' },
   { label: t('nav.blog'), href: localizePath('/blog/', locale), match: '/blog/' },
 ];
@@ -26,10 +27,10 @@ const items = [
   >
     <a
       href={localizePath('/', locale)}
-      class="rounded-md text-lg font-bold tracking-tight transition-colors hover:text-link"
+      class="rounded-md font-display text-xl font-bold tracking-tight"
       aria-label={`${site.name[locale]} - ${t('nav.home')}`}
     >
-      {site.name[locale]}
+      {site.name[locale]}<span class="text-coral" aria-hidden="true">.</span>
     </a>
 
     <div class="flex items-center gap-1 sm:order-last">
@@ -38,18 +39,18 @@ const items = [
     </div>
 
     <nav aria-label={t('nav.label')} class="w-full sm:ml-auto sm:w-auto">
-      <ul class="-mx-2 flex items-center gap-1">
+      <ul class="-mx-3 flex items-center gap-1">
         {
           items.map((item) => {
-            const current = item.match !== null && route.startsWith(item.match);
+            const current = item.match === '/' ? route === '/' : route.startsWith(item.match);
             return (
               <li>
                 <a
                   href={item.href}
                   aria-current={current ? 'page' : undefined}
                   class:list={[
-                    'block rounded-md px-2 py-2 text-sm font-medium transition-colors hover:text-link',
-                    current ? 'text-link' : 'text-muted',
+                    'block rounded-full px-3.5 py-2.5 text-sm font-medium transition-colors',
+                    current ? 'bg-tag text-text' : 'text-muted hover:bg-tag/70 hover:text-text',
                   ]}
                 >
                   {item.label}

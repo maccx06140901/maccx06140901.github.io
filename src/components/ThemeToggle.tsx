@@ -39,11 +39,11 @@ export default function ThemeToggle({ label }: Props) {
       onClick={toggle}
       aria-label={label}
       aria-pressed={isDark ?? undefined}
-      className="inline-flex size-10 items-center justify-center rounded-md text-muted transition-colors hover:bg-border/60 hover:text-link"
+      className="relative inline-flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tag hover:text-text"
     >
-      {/* Both icons are rendered; CSS shows the right one so there is no flash before hydration. */}
+      {/* Both icons are rendered and swap with a spin; CSS picks the right one so there is no flash before hydration. */}
       <svg
-        className="size-5 dark:hidden"
+        className="size-5 transition duration-500 ease-spring dark:rotate-90 dark:scale-50 dark:opacity-0"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -55,7 +55,7 @@ export default function ThemeToggle({ label }: Props) {
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
       </svg>
       <svg
-        className="hidden size-5 dark:block"
+        className="absolute size-5 -rotate-90 scale-50 opacity-0 transition duration-500 ease-spring dark:rotate-0 dark:scale-100 dark:opacity-100"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

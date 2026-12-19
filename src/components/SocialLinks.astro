@@ -11,10 +11,10 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const linkClass =
-  'inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm text-muted transition-colors hover:text-link';
+  'inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-sm font-medium text-link transition-colors hover:bg-link-soft';
 ---
 
-<ul class="-mx-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+<ul class="-mx-3 flex flex-wrap items-center gap-x-1 gap-y-1">
   <li>
     <a href={site.social.github.url} rel="noopener noreferrer" class={linkClass}>
       <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
