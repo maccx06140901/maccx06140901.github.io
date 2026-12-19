@@ -26,8 +26,7 @@ export const site = {
     // TODO: LinkedIn (if any)
     linkedin: null as { handle: string; url: string } | null,
   },
-  // TODO: skills list from Max; do not deploy before it replaces these placeholders.
-  skills: ['[技能]', '[技能]', '[技能]', '[技能]', '[技能]'] as readonly string[],
+  skills: ['C', 'C++', 'Unity'] as readonly string[],
   resume: {
     // TODO: provided by Max; remove phone and address before uploading.
     'zh-tw': '/resume/resume-zh.pdf',
