@@ -1,9 +1,11 @@
 ---
-// Temporary shell; replaced by the real Home / About in step 4.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../Hero.astro';
+import ProjectRow from '../ProjectRow.astro';
 import { site } from '../../config/site';
 import type { Locale } from '../../i18n/ui';
-import { useTranslations } from '../../i18n/utils';
+import { localizePath, useTranslations } from '../../i18n/utils';
+import { getProjects } from '../../lib/content';
 
 interface Props {
   locale: Locale;
@@ -11,11 +13,44 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const featured = (await getProjects(locale)).filter((project) => project.data.featured);
 ---
 
 <BaseLayout locale={locale} title={t('site.title')} description={t('site.description')}>
-  <section id="about" class="mx-auto flex max-w-content flex-col gap-4 px-page py-section">
-    <h1 class="text-4xl font-bold tracking-tight">{site.name[locale]}</h1>
-    <p class="text-muted">{t('home.underConstruction')}</p>
-  </section>
+  <Hero locale={locale} />
+
+  <div class="mx-auto max-w-content px-page">
+    <section class="reveal grid gap-4 pt-section md:grid-cols-4 md:items-baseline md:gap-12" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="font-display text-2xl font-bold md:text-3xl">{t('home.skills')}</h2>
+      <ul class="flex flex-wrap gap-2.5 md:col-span-3">
+        {
+          site.skills.map((skill) => (
+            <li class="rounded-lg border border-border bg-surface px-3.5 py-2 text-sm">{skill}</li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      featured.length > 0 && (
+        <section class="pt-section" aria-labelledby="featured-title">
+          <div class="mb-10 flex items-baseline justify-between gap-4 md:mb-14">
+            <h2 id="featured-title" class="font-display text-2xl font-bold md:text-3xl">
+              {t('home.featured')}
+            </h2>
+            <a href={localizePath('/projects/', locale)} class="rounded-full py-2 text-sm font-semibold text-link md:text-base">
+              {t('home.allProjects')} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <ul class="flex flex-col gap-16 md:gap-24">
+            {featured.map((project, index) => (
+              <li>
+                <ProjectRow project={project} locale={locale} index={index} headingLevel="h3" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
 </BaseLayout>

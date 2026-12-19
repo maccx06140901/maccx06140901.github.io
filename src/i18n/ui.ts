@@ -17,7 +17,15 @@ export const ui = {
   'zh-tw': {
     'site.title': '覃家璿 Max Chyn',
     'site.description': '覃家璿（Max Chyn）的個人網站：專案、技術筆記與履歷。',
-    'home.underConstruction': '網站建置中，敬請期待。',
+    'home.eyebrow': 'MAX CHYN · 成大資工系大三',
+    // TODO: 第一人稱短段落（3–5 句），由 Max 提供；補上前不要上線。
+    'home.intro': '[第一人稱短段落，3 到 5 句：我是誰、正在做什麼、喜歡做什麼樣的東西。]',
+    'home.heroAlt': '插畫：戴著耳機的男生坐在電腦前打字',
+    'home.cta.email': '寄信給我',
+    'home.cta.projects': '看專案',
+    'home.skills': '技能',
+    'home.featured': '精選專案',
+    'home.allProjects': '所有專案',
 
     'a11y.skipToContent': '跳到主要內容',
     'nav.label': '主選單',
@@ -55,7 +63,15 @@ export const ui = {
   en: {
     'site.title': 'Max Chyn',
     'site.description': 'Personal website of Max Chyn: projects, notes and resume.',
-    'home.underConstruction': 'This site is under construction.',
+    'home.eyebrow': '覃家璿 · CSIE junior at NCKU',
+    // TODO: first-person intro (3–5 sentences) from Max; do not deploy before it is filled in.
+    'home.intro': '[First-person intro, 3–5 sentences: who I am, what I am working on, what I like to build.]',
+    'home.heroAlt': 'Illustration: a guy in headphones typing at his computer',
+    'home.cta.email': 'Email me',
+    'home.cta.projects': 'See projects',
+    'home.skills': 'Skills',
+    'home.featured': 'Featured projects',
+    'home.allProjects': 'All projects',
 
     'a11y.skipToContent': 'Skip to main content',
     'nav.label': 'Main',
