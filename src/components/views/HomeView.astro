@@ -60,7 +60,29 @@ const featured = (await getProjects(locale)).filter((project) => project.data.fe
 
 <style>
   .home-sheet {
-    border-radius: 2.5rem 2.5rem 0 0;
-    box-shadow: 0 -1.5rem 3rem -1.5rem rgb(0 0 0 / 0.18);
+    border-radius: 3rem 3rem 0 0;
+    box-shadow: 0 -2rem 4rem -1rem rgb(0 0 0 / 0.3);
+    transform-origin: 50% 0;
+  }
+  /* The sheet starts slightly narrower and grows to full width as it covers the hero. */
+  @supports (animation-timeline: scroll()) {
+    .home-sheet {
+      /* longhands on purpose: the build would fold a shorthand + timeline into one invalid shorthand */
+      animation-name: sheet-rise;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+  }
+  @keyframes sheet-rise {
+    from {
+      scale: 0.92 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-sheet {
+      animation: none;
+    }
   }
 </style>

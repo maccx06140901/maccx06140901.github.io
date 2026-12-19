@@ -91,7 +91,7 @@ const art = {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll(root);
-      animation-range: 0 90vh;
+      animation-range: 0 80vh;
     }
     .scroll-hint {
       animation-name: hint-fade;
@@ -103,8 +103,10 @@ const art = {
   }
   @keyframes hero-recede {
     to {
-      scale: 0.94;
-      opacity: 0.3;
+      scale: 0.82;
+      translate: 0 -8vh;
+      opacity: 0.1;
+      filter: blur(4px);
     }
   }
   @keyframes hint-fade {
