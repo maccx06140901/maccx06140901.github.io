@@ -90,14 +90,45 @@ const featured = (await getProjects(locale)).filter((project) => project.data.fe
 
 <script>
   // Two resting points over the hero: the top, and the sheet covering half of it.
-  // When a scroll (wheel, trackpad, touch, scrollbar) settles in between, glide on to the
-  // next one in the direction of travel, so the first scroll already covers half the hero.
+  // A wheel step over the hero glides straight to the other point in one move; touch,
+  // keyboard and scrollbar scrolls that stop in between are finished off the same way.
   const sheet = document.getElementById('content');
   const hero = document.getElementById('about');
   const header = document.querySelector('header');
   if (sheet && hero && header) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const halfway = () => sheet.offsetTop - header.offsetHeight - hero.offsetHeight / 2;
+    const glide = (top: number) => scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' });
+
+    // While gliding, swallow wheel events (including trackpad inertia) until they go quiet,
+    // so the page lands on the resting point instead of overshooting it.
+    let gliding = false;
+    let lastWheel = 0;
+    const release = () => {
+      if (performance.now() - lastWheel > 250) gliding = false;
+      else setTimeout(release, 100);
+    };
+    addEventListener(
+      'wheel',
+      (event) => {
+        if (event.ctrlKey) return; // pinch-zoom
+        lastWheel = performance.now();
+        if (gliding) {
+          event.preventDefault();
+          return;
+        }
+        const stop = halfway();
+        const down = event.deltaY > 0;
+        if ((down && scrollY < stop - 4) || (!down && scrollY > 4 && scrollY <= stop + 4)) {
+          event.preventDefault();
+          gliding = true;
+          glide(down ? stop : 0);
+          setTimeout(release, 700);
+        }
+      },
+      { passive: false },
+    );
+
     let lastY = scrollY;
     let direction = 0;
     let timer: number | undefined;
@@ -109,9 +140,7 @@ const featured = (await getProjects(locale)).filter((project) => project.data.fe
         clearTimeout(timer);
         timer = window.setTimeout(() => {
           const stop = halfway();
-          if (scrollY > 4 && scrollY < stop - 4) {
-            scrollTo({ top: direction > 0 ? stop : 0, behavior: reduce.matches ? 'auto' : 'smooth' });
-          }
+          if (!gliding && scrollY > 4 && scrollY < stop - 4) glide(direction > 0 ? stop : 0);
         }, 120);
       },
       { passive: true },
