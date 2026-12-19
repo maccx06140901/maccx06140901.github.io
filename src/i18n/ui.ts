@@ -18,7 +18,7 @@ export const ui = {
     'site.title': '覃家璿 Max Chyn',
     'site.description': '覃家璿（Max Chyn）的個人網站：專案、技術筆記與履歷。',
     'home.eyebrow': 'MAX CHYN · 成大資工系大三',
-    'home.intro': '努力拚的成大大三生，人在台南，來自新竹。',
+    'home.intro': '還在努力探索中的成大學生，人在台南，來自新竹。',
     'home.heroAlt': '插畫：戴著耳機的男生坐在電腦前打字',
     'home.cta.email': '寄信給我',
     'home.cta.projects': '看專案',
