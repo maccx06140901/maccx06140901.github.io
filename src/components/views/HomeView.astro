@@ -85,4 +85,36 @@ const featured = (await getProjects(locale)).filter((project) => project.data.fe
       animation: none;
     }
   }
+
 </style>
+
+<script>
+  // Two resting points over the hero: the top, and the sheet covering half of it.
+  // When a scroll (wheel, trackpad, touch, scrollbar) settles in between, glide on to the
+  // next one in the direction of travel, so the first scroll already covers half the hero.
+  const sheet = document.getElementById('content');
+  const hero = document.getElementById('about');
+  const header = document.querySelector('header');
+  if (sheet && hero && header) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const halfway = () => sheet.offsetTop - header.offsetHeight - hero.offsetHeight / 2;
+    let lastY = scrollY;
+    let direction = 0;
+    let timer: number | undefined;
+    addEventListener(
+      'scroll',
+      () => {
+        if (scrollY !== lastY) direction = Math.sign(scrollY - lastY);
+        lastY = scrollY;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          const stop = halfway();
+          if (scrollY > 4 && scrollY < stop - 4) {
+            scrollTo({ top: direction > 0 ? stop : 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+          }
+        }, 120);
+      },
+      { passive: true },
+    );
+  }
+</script>
