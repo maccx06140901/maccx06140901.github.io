@@ -1,0 +1,68 @@
+---
+// One project per full-width row. From `md` up the cover alternates sides by index;
+// on phones the cover sits on top.
+import { Image } from 'astro:assets';
+import Badge from './Badge.astro';
+import TagList from './TagList.astro';
+import type { Locale } from '../i18n/ui';
+import { localizePath, useTranslations } from '../i18n/utils';
+import { formatMonth, getSlug, type Project } from '../lib/content';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  /** Position in the list; odd rows put the cover on the right. */
+  index: number;
+  /** Heading level inside the page outline. */
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, locale, index, headingLevel = 'h2' } = Astro.props;
+const t = useTranslations(locale);
+const { title, summary, date, tags, role, team, status, cover, coverAlt } = project.data;
+const href = localizePath(`/projects/${getSlug(project)}/`, locale);
+const Heading = headingLevel;
+---
+
+<article
+  class="reveal group relative grid items-center gap-5 transition duration-500 ease-spring hover:-translate-y-1.5 motion-reduce:transform-none md:grid-cols-2 md:gap-14"
+>
+  <div
+    class:list={[
+      'overflow-hidden rounded-card shadow-card transition-shadow duration-500 group-hover:shadow-card-hover',
+      index % 2 === 1 && 'md:order-last',
+    ]}
+  >
+    <Image
+      src={cover}
+      alt={coverAlt}
+      widths={[480, 720, 1080]}
+      sizes="(min-width: 1152px) 34rem, (min-width: 768px) 46vw, 100vw"
+      class="aspect-video w-full object-cover"
+    />
+  </div>
+
+  <div class="flex flex-col gap-3 md:gap-4">
+    <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatMonth(date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{team ? t('project.type.team') : t('project.type.solo')}</span>
+      <Badge tone={status === 'in-progress' ? 'coral' : 'link'}>{t(`project.status.${status}`)}</Badge>
+    </p>
+
+    <Heading class="font-display text-2xl leading-tight font-bold md:text-4xl">
+      {/* Stretched link: the whole row is clickable, the heading stays the accessible name. */}
+      <a href={href} class="transition-colors after:absolute after:inset-0 group-hover:text-link">
+        {title}
+      </a>
+    </Heading>
+
+    <p class="leading-relaxed text-body md:text-lg">{summary}</p>
+
+    <p class="text-sm text-muted md:text-base">
+      {t('project.myPart')}<span class="font-semibold text-text">{role}</span>
+    </p>
+
+    <TagList tags={tags} label={t('project.tags')} />
+  </div>
+</article>

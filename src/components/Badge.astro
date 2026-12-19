@@ -1,16 +1,16 @@
 ---
 interface Props {
-  tone?: 'neutral' | 'accent';
+  tone?: 'neutral' | 'coral' | 'link';
 }
 
 const { tone = 'neutral' } = Astro.props;
+const tones = {
+  neutral: 'bg-tag text-muted',
+  coral: 'bg-coral-soft text-coral-strong',
+  link: 'bg-link-soft text-link',
+};
 ---
 
-<span
-  class:list={[
-    'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium',
-    tone === 'accent' ? 'border-link text-link' : 'border-border text-muted',
-  ]}
->
+<span class:list={['inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold', tones[tone]]}>
   <slot />
 </span>
