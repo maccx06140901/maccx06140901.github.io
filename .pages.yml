@@ -1,0 +1,61 @@
+# Pages CMS (https://app.pagescms.org) config: edit blog posts without touching code.
+# Saving a post commits to main, which triggers the GitHub Pages deploy.
+
+media:
+  - name: blog
+    label: 部落格圖片
+    input: src/assets/blog
+    # Posts live in src/content/blog/<locale>/, so this relative path points at src/assets/blog
+    # and Astro optimizes the images through astro:assets.
+    output: ../../../assets/blog
+    categories: [image]
+    rename: safe
+    maxsize: 10MB
+
+content:
+  - name: blog-zh-tw
+    label: 部落格（中文）
+    type: collection
+    path: src/content/blog/zh-tw
+    filename: &filename
+      template: '{primary}.md'
+      field: create
+    view: &view
+      fields: [title, date, draft]
+      default: { sort: date, order: desc }
+    fields: &fields
+      - name: title
+        label: 標題
+        type: string
+        required: true
+      - name: description
+        label: 描述
+        description: 一兩句話，顯示在文章列表和搜尋結果
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: tags
+        label: 標籤
+        type: string
+        list: true
+      - name: draft
+        label: 草稿
+        description: 打開時不會出現在正式網站
+        type: boolean
+        default: false
+      - name: body
+        label: 內文
+        type: rich-text
+        options: { media: blog }
+
+  - name: blog-en
+    label: Blog (English)
+    type: collection
+    path: src/content/blog/en
+    filename: *filename
+    view: *view
+    fields: *fields
