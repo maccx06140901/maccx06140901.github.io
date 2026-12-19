@@ -85,6 +85,14 @@
 
   html {
     scroll-padding-top: 6rem; /* keep #anchors clear of the sticky header */
+    scroll-behavior: smooth;
+    /* Height of the sticky header (one row from sm up, two rows below). */
+    --header-h: 7.0625rem;
+  }
+  @media (min-width: 40rem) {
+    html {
+      --header-h: 4.3125rem;
+    }
   }
 
   /* Rendered Markdown (project write-ups, blog posts). */
@@ -135,7 +143,10 @@
   /* Scroll-in reveal: pure CSS, skipped where scroll-driven animations are unsupported. */
   @supports (animation-timeline: view()) {
     .reveal {
-      animation: reveal linear both;
+      /* longhands on purpose: the build would fold a shorthand + timeline into one invalid shorthand */
+      animation-name: reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
     }

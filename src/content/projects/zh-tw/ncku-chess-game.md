@@ -8,7 +8,7 @@ team: true
 featured: true
 status: completed
 cover: ../../../assets/projects/ncku-chess-game.svg
-coverAlt: NCKU Chess Game 的暫時封面：藍色背景上寫著專案名稱，右側是棋盤格圖樣
+coverAlt: NCKU Chess Game 的暫時封面：淺藍底上的抽象圖形，有藍色半圓和兩張傾斜的卡片（一白一珊瑚紅）
 repo: https://github.com/CoolRanger/ChessCardBattle
 ---
 

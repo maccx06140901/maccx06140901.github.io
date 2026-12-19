@@ -8,7 +8,7 @@ team: true
 featured: true
 status: completed
 cover: ../../../assets/projects/ncku-chess-game.svg
-coverAlt: Placeholder cover for NCKU Chess Game, the project name on a blue background with a checkerboard pattern on the right
+coverAlt: "Placeholder cover for NCKU Chess Game, abstract shapes: a blue half circle and two tilted cards, one white and one coral, on a light blue background"
 repo: https://github.com/CoolRanger/ChessCardBattle
 ---
 

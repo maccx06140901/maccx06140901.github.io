@@ -8,7 +8,7 @@ team: true
 featured: true
 status: in-progress
 cover: ../../../assets/projects/pic18-smart-chessboard.svg
-coverAlt: 智慧西洋棋盤的暫時封面：深藍色背景上寫著 Smart Chessboard 和 PIC18F4520，右側是棋盤格圖樣
+coverAlt: 智慧西洋棋盤的暫時封面：淺粉底上的抽象圖形，一個帶藍點的小方格旁邊是珊瑚紅大圓
 ---
 
 ## 專案背景

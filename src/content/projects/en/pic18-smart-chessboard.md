@@ -8,7 +8,7 @@ team: true
 featured: true
 status: in-progress
 cover: ../../../assets/projects/pic18-smart-chessboard.svg
-coverAlt: Placeholder cover for the smart chessboard, the words Smart Chessboard and PIC18F4520 on a dark blue background with a checkerboard pattern on the right
+coverAlt: "Placeholder cover for the smart chessboard, abstract shapes: a small grid with a blue dot next to a large coral circle on a light pink background"
 ---
 
 ## Background

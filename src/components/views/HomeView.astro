@@ -19,6 +19,8 @@ const featured = (await getProjects(locale)).filter((project) => project.data.fe
 <BaseLayout locale={locale} title={t('site.title')} description={t('site.description')}>
   <Hero locale={locale} />
 
+  {/* The sheet slides up over the sticky hero. */}
+  <div id="content" class="home-sheet relative z-10 border-t border-border bg-bg">
   <div class="mx-auto max-w-content px-page">
     <section class="reveal grid gap-4 pt-section md:grid-cols-4 md:items-baseline md:gap-12" aria-labelledby="skills-title">
       <h2 id="skills-title" class="font-display text-2xl font-bold md:text-3xl">{t('home.skills')}</h2>
@@ -53,4 +55,12 @@ const featured = (await getProjects(locale)).filter((project) => project.data.fe
       )
     }
   </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .home-sheet {
+    border-radius: 2.5rem 2.5rem 0 0;
+    box-shadow: 0 -1.5rem 3rem -1.5rem rgb(0 0 0 / 0.18);
+  }
+</style>
