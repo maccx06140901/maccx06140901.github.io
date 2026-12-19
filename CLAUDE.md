@@ -20,6 +20,9 @@
 - **部署**：GitHub Pages，用官方 `withastro/action` 的 GitHub Actions workflow
 - **Package manager**：npm（除非我另外指定）
 
+- **字型**：`@fontsource-variable/inter`、`@fontsource-variable/space-grotesk`（自架）
+- **Icon**：從 simple-icons（CC0）複製需要的 SVG path 內嵌，不安裝整個套件
+
 不要在沒問過我的情況下加入新的 framework、CSS library、UI kit 或大型 dependency。
 
 ## 3. 頁面（第一版）
@@ -65,11 +68,22 @@ Blog frontmatter：`title`、`description`、`date`、`tags`、`draft`（`draft:
 
 ## 6. 設計
 
-- 風格：**現代卡片式**，乾淨、留白充足；專案以卡片呈現（封面圖、標題、summary、tags）。
-- 動畫：只用細微的 hover / transition（例如卡片微微上浮），尊重 `prefers-reduced-motion`。
+設計稿（2026-12 確認）：https://claude.ai/artifact/6guEceQgY5kATj4gPEPsXH
+
+- 氣質：**有個性但專業**。以淺色模式為主設計，深色模式對應調配。
+- 配色（token 名稱見 `global.css`）：
+  - 背景米白 `#faf8f5`；文字 `#1c1917`，內文 `#3d3833`，次要文字 `#5c554e`
+  - 珊瑚紅 `#d9363e` 只用在裝飾、插圖、大標題；小字需要珊瑚紅時用 `#cf2f38`
+  - 連結一律鈷藍 `#1d4ed8`
+  - 深色模式：背景 `#171412`、文字 `#f2ede7`、珊瑚紅 `#ff6b6b`、鈷藍 `#7ea6ff`
+- 字型：標題、數字、小標籤用 Space Grotesk；英文內文 Inter；中文用系統字型。全部自架。
+- 首頁頂部：約半個螢幕高，名字和第一人稱短段落疊在插畫上，文字底下固定墊一層漸層遮罩（之後換圖文字仍清楚）。插畫是單色線稿（淺色鈷藍、深色亮藍），邊緣用 CSS `mask-image` 淡出，不硬切。
+- 專案：首頁精選和列表頁都用**大橫列**，一個專案一整列，封面和文字左右交替；手機改成上圖下文。每列顯示日期、團隊 / 個人、狀態（進行中珊瑚紅、已完成鈷藍）、summary、「我負責」、技術標籤。
+- 技術標籤：有 icon 的（目前 Unity、C）顯示 icon，其餘只顯示文字。
+- 互動適度好玩：有彈性的 hover、主題切換動畫、捲動進場；沒有音效；尊重 `prefers-reduced-motion`。
+- 不使用西洋棋主題，最多在 404 藏一個小彩蛋。
 - 支援 light / dark mode，預設跟隨系統，可手動切換並記住選擇（localStorage，讀寫包 try/catch）。
 - Mobile-first，必須 responsive；手機版優先檢查。
-- 字型：中文搭配系統字型或 Noto Sans TC，英文使用 Inter 之類的 sans-serif；字型自架或使用 `font-display: swap`。
 - 顏色和間距放在 `src/styles/global.css` 的 Tailwind `@theme` tokens，不要到處寫任意值。
 
 ## 7. 品質要求
