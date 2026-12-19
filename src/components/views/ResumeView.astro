@@ -1,0 +1,90 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config/site';
+import { languages, type Locale } from '../../i18n/ui';
+import { localizePath, useTranslations } from '../../i18n/utils';
+import { getProjects, getSlug } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const projects = await getProjects(locale);
+
+// A PDF that is not in public/ yet shows as "coming soon" instead of a link that 404s.
+const pdfs = (Object.keys(languages) as Locale[]).map((lang) => ({
+  lang,
+  label: t(`resume.pdf.${lang}`),
+  href: withBase(site.resume[lang]),
+  ready: existsSync(join(process.cwd(), 'public', site.resume[lang])),
+}));
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t('resume.title')} | ${t('site.title')}`}
+  description={t('resume.description')}
+>
+  <div class="mx-auto max-w-content px-page py-section">
+    <h1 class="mb-12 font-display text-4xl font-bold tracking-tight sm:text-5xl md:mb-16">{t('resume.title')}</h1>
+
+    <dl class="grid gap-x-12 gap-y-3 md:grid-cols-4 md:gap-y-12">
+      <dt class="font-display text-xl font-bold md:text-2xl">{t('resume.education')}</dt>
+      <dd class="mb-8 text-body sm:text-lg md:col-span-3 md:mb-0">{site.education[locale]}</dd>
+
+      <dt class="font-display text-xl font-bold md:text-2xl">{t('resume.skills')}</dt>
+      <dd class="mb-8 md:col-span-3 md:mb-0">
+        <ul class="flex flex-wrap gap-2.5">
+          {site.skills.map((skill) => <li class="rounded-lg border border-border bg-surface px-3.5 py-2 text-sm">{skill}</li>)}
+        </ul>
+      </dd>
+
+      <dt class="font-display text-xl font-bold md:text-2xl">{t('resume.projects')}</dt>
+      <dd class="md:col-span-3">
+        <ul class="flex flex-col gap-2">
+          {
+            projects.map((project) => (
+              <li>
+                <a href={localizePath(`/projects/${getSlug(project)}/`, locale)} class="rounded py-1 font-semibold text-link sm:text-lg">
+                  {project.data.title} <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </dd>
+    </dl>
+
+    <ul class="mt-14 flex flex-wrap gap-3 border-t border-border pt-10">
+      {
+        pdfs.map((pdf) => (
+          <li>
+            {pdf.ready ? (
+              <a
+                href={pdf.href}
+                type="application/pdf"
+                hreflang={pdf.lang}
+                class="inline-flex h-12 items-center gap-2 rounded-full bg-link px-5 text-sm font-semibold text-link-contrast transition duration-300 ease-spring hover:-translate-y-0.5 motion-reduce:transform-none"
+              >
+                {pdf.label}
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v12m-5-5 5 5 5-5M5 20h14" />
+                </svg>
+              </a>
+            ) : (
+              <span class="inline-flex min-h-12 flex-col justify-center rounded-3xl border border-dashed border-border px-5 py-2 text-sm leading-snug font-semibold text-muted">
+                {pdf.label}
+                <span class="text-xs font-normal">{t('resume.pdfPending')}</span>
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

@@ -33,6 +33,7 @@ export const ui = {
     'nav.about': '關於',
     'nav.projects': '專案',
     'nav.blog': '部落格',
+    'nav.resume': '履歷',
     'lang.short': '中',
     'lang.switchTo': '切換為中文',
     'theme.toggle': '切換深色模式',
@@ -59,6 +60,15 @@ export const ui = {
     'project.demo': 'Demo',
     'project.tags': '技術標籤',
     'project.back': '所有專案',
+
+    'resume.title': '履歷',
+    'resume.description': '覃家璿的履歷摘要：學歷、技能、專案，以及 PDF 下載。',
+    'resume.education': '學歷',
+    'resume.skills': '技能',
+    'resume.projects': '專案',
+    'resume.pdf.zh-tw': '下載 PDF（中文）',
+    'resume.pdf.en': '下載 PDF（英文）',
+    'resume.pdfPending': 'PDF 整理中',
   },
   en: {
     'site.title': 'Max Chyn',
@@ -79,6 +89,7 @@ export const ui = {
     'nav.about': 'About',
     'nav.projects': 'Projects',
     'nav.blog': 'Blog',
+    'nav.resume': 'Resume',
     'lang.short': 'EN',
     'lang.switchTo': 'Switch to English',
     'theme.toggle': 'Toggle dark mode',
@@ -107,6 +118,15 @@ export const ui = {
     'project.demo': 'Demo',
     'project.tags': 'Tags',
     'project.back': 'All projects',
+
+    'resume.title': 'Resume',
+    'resume.description': 'Resume summary of Max Chyn: education, skills, projects, and PDF downloads.',
+    'resume.education': 'Education',
+    'resume.skills': 'Skills',
+    'resume.projects': 'Projects',
+    'resume.pdf.zh-tw': 'Download PDF (Chinese)',
+    'resume.pdf.en': 'Download PDF (English)',
+    'resume.pdfPending': 'PDF coming soon',
   },
 } as const satisfies Record<Locale, Record<string, string>>;
 

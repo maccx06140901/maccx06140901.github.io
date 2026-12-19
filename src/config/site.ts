@@ -26,6 +26,10 @@ export const site = {
     // TODO: LinkedIn (if any)
     linkedin: null as { handle: string; url: string } | null,
   },
+  education: {
+    'zh-tw': '國立成功大學 資訊工程學系 大三',
+    en: 'Junior, Computer Science and Information Engineering, National Cheng Kung University',
+  },
   skills: ['C', 'C++', 'Unity'] as readonly string[],
   resume: {
     // TODO: provided by Max; remove phone and address before uploading.
