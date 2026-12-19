@@ -67,6 +67,11 @@ export const ui = {
     'blog.back': '所有文章',
     'blog.tags': '標籤',
 
+    'notFound.title': '找不到這個頁面。',
+    'notFound.tagline': '這一步不合法。',
+    'notFound.home': '回首頁',
+    'notFound.knight': '移動騎士',
+
     'resume.title': '履歷',
     'resume.description': '覃家璿的履歷摘要：學歷、技能、專案，以及 PDF 下載。',
     'resume.education': '學歷',
@@ -130,6 +135,11 @@ export const ui = {
     'blog.empty': 'Notes are on the way.',
     'blog.back': 'All posts',
     'blog.tags': 'Tags',
+
+    'notFound.title': "This page doesn't exist.",
+    'notFound.tagline': 'Illegal move.',
+    'notFound.home': 'Back home',
+    'notFound.knight': 'Move the knight',
 
     'resume.title': 'Resume',
     'resume.description': 'Resume summary of Max Chyn: education, skills, projects, and PDF downloads.',
