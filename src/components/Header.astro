@@ -26,7 +26,7 @@ const items = [
   >
     <a
       href={localizePath('/', locale)}
-      class="rounded-md text-lg font-bold tracking-tight transition-colors hover:text-accent"
+      class="rounded-md text-lg font-bold tracking-tight transition-colors hover:text-link"
       aria-label={`${site.name[locale]} - ${t('nav.home')}`}
     >
       {site.name[locale]}
@@ -48,8 +48,8 @@ const items = [
                   href={item.href}
                   aria-current={current ? 'page' : undefined}
                   class:list={[
-                    'block rounded-md px-2 py-2 text-sm font-medium transition-colors hover:text-accent',
-                    current ? 'text-accent' : 'text-muted',
+                    'block rounded-md px-2 py-2 text-sm font-medium transition-colors hover:text-link',
+                    current ? 'text-link' : 'text-muted',
                   ]}
                 >
                   {item.label}

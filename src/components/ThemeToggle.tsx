@@ -39,7 +39,7 @@ export default function ThemeToggle({ label }: Props) {
       onClick={toggle}
       aria-label={label}
       aria-pressed={isDark ?? undefined}
-      className="inline-flex size-10 items-center justify-center rounded-md text-muted transition-colors hover:bg-border/60 hover:text-accent"
+      className="inline-flex size-10 items-center justify-center rounded-md text-muted transition-colors hover:bg-border/60 hover:text-link"
     >
       {/* Both icons are rendered; CSS shows the right one so there is no flash before hydration. */}
       <svg

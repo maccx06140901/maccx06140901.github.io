@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
 
 /* Dark mode is driven by a `dark` class on <html> (system default, user can override). */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -7,42 +8,61 @@
 /*
  * Design tokens. Use these utilities (bg-surface, text-muted, ...) instead of
  * arbitrary values. Light values here; dark overrides below.
+ * All text colours are checked against bg / surface for WCAG AA (>= 4.5:1).
  */
 @theme {
   --font-sans: 'Inter Variable', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC',
     system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'PingFang TC', 'Microsoft JhengHei',
+    'Noto Sans TC', system-ui, sans-serif;
 
-  --color-bg: #f8fafc;
+  --color-bg: #faf8f5;
   --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-muted: #475569;
-  --color-border: #e2e8f0;
-  --color-accent: #2563eb;
-  --color-accent-contrast: #ffffff;
-  --color-tag: #f1f5f9;
+  --color-text: #1c1917;
+  --color-body: #3d3833;
+  --color-muted: #5c554e;
+  --color-border: #e7e2da;
+  --color-tag: #f1ede6;
+  /* coral: decoration and large type only; coral-text for small text */
+  --color-coral: #d9363e;
+  --color-coral-text: #cf2f38;
+  --color-coral-soft: #fbe3e2;
+  --color-coral-strong: #b0262e;
+  --color-link: #1d4ed8;
+  --color-link-soft: #e4ebfb;
+  --color-link-contrast: #ffffff;
 
   --spacing-page: 1.25rem;
-  --spacing-section: 4rem;
-  --container-content: 64rem;
+  --spacing-section: 4.5rem;
+  --container-content: 72rem;
   --container-prose: 44rem;
 
-  --radius-card: 0.875rem;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06);
-  --shadow-card-hover: 0 10px 24px -8px rgb(15 23 42 / 0.18);
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.06);
+  --shadow-card-hover: 0 18px 36px -16px rgb(28 25 23 / 0.28);
+
+  /* slight overshoot for the playful hover lift */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
   .dark {
-    --color-bg: #0b1120;
-    --color-surface: #111827;
-    --color-text: #e2e8f0;
-    --color-muted: #94a3b8;
-    --color-border: #1f2937;
-    --color-accent: #60a5fa;
-    --color-accent-contrast: #0b1120;
-    --color-tag: #1f2937;
+    --color-bg: #171412;
+    --color-surface: #211d1a;
+    --color-text: #f2ede7;
+    --color-body: #d6cfc7;
+    --color-muted: #a59d94;
+    --color-border: #332d28;
+    --color-tag: #2a2521;
+    --color-coral: #ff6b6b;
+    --color-coral-text: #ff7a70;
+    --color-coral-soft: #3a1f1f;
+    --color-coral-strong: #ff7a70;
+    --color-link: #7ea6ff;
+    --color-link-soft: #1e2740;
+    --color-link-contrast: #171412;
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
-    --shadow-card-hover: 0 10px 24px -8px rgb(0 0 0 / 0.6);
+    --shadow-card-hover: 0 18px 36px -16px rgb(0 0 0 / 0.7);
   }
 
   html {
@@ -58,7 +78,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-link);
     outline-offset: 2px;
   }
 
@@ -73,11 +93,14 @@
   .prose-content > * + * {
     @apply mt-4;
   }
+  .prose-content {
+    @apply text-body;
+  }
   .prose-content h2 {
-    @apply mt-10 text-xl font-semibold tracking-tight;
+    @apply mt-10 font-display text-2xl font-bold tracking-tight text-text;
   }
   .prose-content h3 {
-    @apply mt-8 text-lg font-semibold;
+    @apply mt-8 font-display text-lg font-bold text-text;
   }
   .prose-content ul {
     @apply list-disc space-y-2 pl-5;
@@ -89,7 +112,7 @@
     @apply text-muted;
   }
   .prose-content a {
-    @apply text-accent underline underline-offset-4;
+    @apply text-link underline underline-offset-4;
   }
   .prose-content strong {
     @apply font-semibold;
@@ -108,7 +131,25 @@
     @apply rounded-card;
   }
 
+  /* Scroll-in reveal: pure CSS, skipped where scroll-driven animations are unsupported. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
     *,
     *::before,
     *::after {
