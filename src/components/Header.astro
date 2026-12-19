@@ -7,9 +7,10 @@ import { getRoutePath, localizePath, useTranslations } from '../i18n/utils';
 
 interface Props {
   locale: Locale;
+  alternatePath?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, alternatePath } = Astro.props;
 const t = useTranslations(locale);
 const route = getRoutePath(Astro.url);
 
@@ -35,7 +36,7 @@ const items = [
     </a>
 
     <div class="flex items-center gap-1 sm:order-last">
-      <LanguageSwitcher locale={locale} />
+      <LanguageSwitcher locale={locale} href={alternatePath} />
       <ThemeToggle client:idle label={t('theme.toggle')} />
     </div>
 

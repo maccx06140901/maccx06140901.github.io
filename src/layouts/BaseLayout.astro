@@ -10,9 +10,13 @@ interface Props {
   locale: Locale;
   title: string;
   description: string;
+  /** Where the language switcher goes, when the same page does not exist in the other locale. */
+  alternatePath?: string;
+  /** Keep the page out of search results (404). */
+  noindex?: boolean;
 }
 
-const { locale, title, description } = Astro.props;
+const { locale, title, description, alternatePath, noindex = false } = Astro.props;
 const t = useTranslations(locale);
 ---
 
@@ -25,6 +29,7 @@ const t = useTranslations(locale);
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <!--
       Apply the theme before first paint to avoid a flash.
       Stored choice wins; otherwise follow the system and keep following it.
@@ -59,7 +64,7 @@ const t = useTranslations(locale);
     >
       {t('a11y.skipToContent')}
     </a>
-    <Header locale={locale} />
+    <Header locale={locale} alternatePath={alternatePath} />
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>

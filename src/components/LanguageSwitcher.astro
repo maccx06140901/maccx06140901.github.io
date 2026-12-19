@@ -5,15 +5,17 @@ import { getAlternatePath, useTranslations } from '../i18n/utils';
 
 interface Props {
   locale: Locale;
+  /** Overrides the default "same page in the other locale". */
+  href?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, href } = Astro.props;
 const target: Locale = locale === 'zh-tw' ? 'en' : 'zh-tw';
 const tt = useTranslations(target);
 ---
 
 <a
-  href={getAlternatePath(Astro.url, target)}
+  href={href ?? getAlternatePath(Astro.url, target)}
   hreflang={htmlLang[target]}
   lang={htmlLang[target]}
   aria-label={tt('lang.switchTo')}

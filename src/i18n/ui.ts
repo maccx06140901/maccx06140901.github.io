@@ -61,6 +61,12 @@ export const ui = {
     'project.tags': '技術標籤',
     'project.back': '所有專案',
 
+    'blog.title': '部落格',
+    'blog.description': '覃家璿的技術筆記。',
+    'blog.empty': '筆記整理中。',
+    'blog.back': '所有文章',
+    'blog.tags': '標籤',
+
     'resume.title': '履歷',
     'resume.description': '覃家璿的履歷摘要：學歷、技能、專案，以及 PDF 下載。',
     'resume.education': '學歷',
@@ -118,6 +124,12 @@ export const ui = {
     'project.demo': 'Demo',
     'project.tags': 'Tags',
     'project.back': 'All projects',
+
+    'blog.title': 'Blog',
+    'blog.description': 'Technical notes by Max Chyn.',
+    'blog.empty': 'Notes are on the way.',
+    'blog.back': 'All posts',
+    'blog.tags': 'Tags',
 
     'resume.title': 'Resume',
     'resume.description': 'Resume summary of Max Chyn: education, skills, projects, and PDF downloads.',

@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BlogPostView from '../../components/views/BlogPostView.astro';
+import { getPostPaths, type Post } from '../../lib/content';
+
+export const getStaticPaths = (() => getPostPaths('zh-tw')) satisfies GetStaticPaths;
+
+const { post, translated } = Astro.props as { post: Post; translated: boolean };
+---
+
+<BlogPostView locale="zh-tw" post={post} translated={translated} />
